@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ignited Minds Learning - Premium Interview Scheduler
 
-## Getting Started
+Ignited Minds Learning is a state-of-the-art, secure, full-stack Interview Scheduling Dashboard designed for modern recruitment operations. Built with Next.js 16, Convex real-time database capabilities, and Clerk authentication/role management, it allows companies to coordinate technical, system design, HR, managerial, and coding assessments seamlessly.
 
-First, run the development server:
+---
 
+## 🚀 Key Features
+
+* **Interactive Calendar & Registry Grid**: Visualize all scheduled assessments in interactive monthly calendar grids or rich, paginated registry listings with real-time keyword, category, status, and interviewer filters.
+* **Creator-Owned Session Control (RBAC)**:
+  * **Administrators** possess system-wide control to schedule, edit, assign coordinators, view detailed activity logs, and delete any slot.
+  * **Approved Coordinators / Standard Users** can schedule new assessments and edit or delete ONLY the interviews they created themselves. They retain full visibility of all other scheduled interviews in a locked read-only state.
+* **Activity & Audit Logging**: Automatic operational audits tracking creation, modifications, promotions, and deletions, compliant with strict administrative control guidelines.
+* **CSV Reporting Export**: Compile and export live scheduled slots to CSV instantly.
+
+---
+
+## 🛠️ Technology Stack
+
+* **Frontend**: Next.js 16 (App Router), Tailwind CSS, Lucide Icons, Recharts, React Hook Form, Zod.
+* **Database & Serverless Backend**: Convex (Real-time reactive queries and mutations).
+* **Authentication**: Clerk (Role-based access control, Google SSO integration).
+
+---
+
+## 📦 Getting Started
+
+### 1. Installation
+Clone the repository and install the dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Rahul8366/interview-schedule.git
+cd interview-schedule
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure Environment Variables
+Create a `.env.local` file in the root directory and specify your Convex and Clerk credentials:
+```env
+# Clerk Authentication Configuration
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+CLERK_SECRET_KEY=your_clerk_secret_key
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Convex Real-time Database Configuration
+NEXT_PUBLIC_CONVEX_URL=your_convex_url
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Run Development Server
+Start the local server for the client and Convex server concurrently:
+```bash
+# Run client locally
+npm run dev
 
-## Learn More
+# Run Convex development server (in a separate terminal)
+npx convex dev
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) to access the Ignited Minds Learning platform.
